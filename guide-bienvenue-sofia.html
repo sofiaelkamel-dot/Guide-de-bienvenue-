@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guide de Bienvenue — Sofia Lepir</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#FAF8F5;--bg2:#F3EFE8;--text:#1C1917;--muted:#78716C;
+  --gold:#B8936A;--gold-light:#EDE3D6;--border:#E5DDD4;--white:#fff;
+  --red:#D97B78;--green:#7BAD8B;
+}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-weight:300;font-size:15px;line-height:1.7;min-height:100vh}
+
+.header{background:var(--white);border-bottom:1px solid var(--border);padding:20px 20px 0;text-align:center}
+.header-eyebrow{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.header-title{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,6vw,42px);font-weight:300;line-height:1.1;margin-bottom:4px}
+.header-title em{font-style:italic;color:var(--gold)}
+.header-addr{font-size:12px;color:var(--muted);margin-bottom:16px}
+
+.tabs-bar{display:flex;overflow-x:auto;-ms-overflow-style:none;scrollbar-width:none;border-top:1px solid var(--border);margin-top:4px}
+.tabs-bar::-webkit-scrollbar{display:none}
+.tab-btn{flex:0 0 auto;padding:12px 14px;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:400;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap;transition:color .2s,border-color .2s}
+.tab-btn:hover{color:var(--text)}
+.tab-btn.active{color:var(--gold);border-bottom-color:var(--gold);font-weight:500}
+
+.tab-panel{display:none;max-width:600px;margin:0 auto;padding:24px 18px 60px}
+.tab-panel.active{display:block}
+
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:300;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+
+.card{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:18px 20px;margin-bottom:10px}
+.card-label{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:5px;font-weight:400}
+.card-value{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300}
+.card-sub{font-size:13px;color:var(--muted);margin-top:3px}
+
+.rule{display:flex;align-items:center;gap:12px;padding:12px 15px;border-radius:10px;background:var(--bg2);margin-bottom:6px;font-size:14px}
+.rule.no{border-left:3px solid var(--red)}
+.rule.yes{border-left:3px solid var(--green)}
+.rule-icon{font-size:18px;width:22px;flex-shrink:0;text-align:center}
+
+.h-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.h-card{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:16px;text-align:center}
+.h-time{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:300;line-height:1}
+.h-time span{font-size:17px}
+.h-label{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+
+.option-banner{background:var(--gold-light);border-radius:10px;padding:13px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px}
+.option-price{font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--gold)}
+
+.checklist{list-style:none}
+.checklist li{display:flex;align-items:flex-start;gap:12px;padding:12px 15px;background:var(--bg2);border-radius:10px;margin-bottom:5px;font-size:14px}
+.checklist li .ico{font-size:16px;flex-shrink:0;width:20px;text-align:center;margin-top:2px}
+
+.alert{background:#FEF2F2;border:1px solid #FECACA;border-radius:10px;padding:12px 16px;font-size:13px;color:#991B1B;display:flex;gap:10px;align-items:flex-start;margin-top:8px}
+
+.u-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+.u-card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:12px 16px;display:flex;align-items:center;gap:10px}
+.u-num{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:300}
+.u-name{font-size:12px;color:var(--muted)}
+
+.contact-card{background:var(--text);color:var(--white);border-radius:16px;padding:24px;text-align:center;margin-top:6px}
+.contact-name{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:300;margin-bottom:3px}
+.contact-role{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#A8A29E;margin-bottom:16px}
+.contact-phone{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--gold);margin-bottom:4px}
+.contact-hours{font-size:12px;color:#A8A29E}
+
+.review-card{background:var(--gold-light);border-radius:16px;padding:24px;text-align:center;margin-top:10px}
+.review-stars{font-size:24px;letter-spacing:4px;margin-bottom:8px}
+.review-card h3{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300;margin-bottom:6px}
+.review-card p{font-size:13px;color:var(--muted)}
+
+.tag{display:inline-block;font-size:11px;font-weight:500;padding:3px 10px;border-radius:20px;margin:2px}
+.tag.pay{background:#FEF2F2;color:#991B1B}
+.tag.free{background:#F0FDF4;color:#166534}
+
+.info-row{background:var(--gold-light);border-radius:10px;padding:12px 16px;font-size:13px;margin-top:8px}
+
+@media(max-width:380px){.h-grid,.u-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <p class="header-eyebrow">Guide de Bienvenue</p>
+  <h1 class="header-title">Bienvenue chez <em>vous</em></h1>
+  <p class="header-addr">40 rue Parmentier, 21000 Dijon</p>
+  <div class="tabs-bar">
+    <button class="tab-btn active" onclick="showTab('accueil')">🏠 Accueil</button>
+    <button class="tab-btn" onclick="showTab('arrivee')">🗝️ Arrivée</button>
+    <button class="tab-btn" onclick="showTab('wifi')">📶 Wifi</button>
+    <button class="tab-btn" onclick="showTab('regles')">📋 Règles</button>
+    <button class="tab-btn" onclick="showTab('equipements')">⚙️ Équipements</button>
+    <button class="tab-btn" onclick="showTab('horaires')">🕒 Horaires</button>
+    <button class="tab-btn" onclick="showTab('depart')">🚪 Départ</button>
+    <button class="tab-btn" onclick="showTab('poubelles')">🗑️ Poubelles</button>
+    <button class="tab-btn" onclick="showTab('parking')">🅿️ Parking</button>
+    <button class="tab-btn" onclick="showTab('adresses')">📍 Bonnes adresses</button>
+    <button class="tab-btn" onclick="showTab('urgences')">🆘 Urgences</button>
+  </div>
+</div>
+
+<!-- ACCUEIL -->
+<div id="tab-accueil" class="tab-panel active">
+  <div style="background:var(--gold-light);border-radius:16px;padding:24px;text-align:center;margin-bottom:16px">
+    <p style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300;margin-bottom:8px;">Nous sommes ravis de vous accueillir 🌟</p>
+    <p style="font-size:14px;color:var(--muted);">Naviguez entre les onglets pour retrouver rapidement toutes les informations utiles à votre séjour.</p>
+  </div>
+  <div class="card" style="display:flex;align-items:center;gap:14px;">
+    <span style="font-size:26px;">📍</span>
+    <div>
+      <p class="card-label">Adresse</p>
+      <p style="font-weight:500;font-size:14px;">40 rue Parmentier, 21000 Dijon</p>
+      <a href="https://www.google.com/maps/search/40+rue+Parmentier+21000+Dijon" target="_blank" style="font-size:12px;color:var(--gold);text-decoration:none;">Ouvrir dans Google Maps →</a>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">
+    <div class="card" style="cursor:pointer;text-align:center" onclick="showTab('arrivee')"><p style="font-size:24px;margin-bottom:4px;">🗝️</p><p style="font-weight:500;font-size:13px;">Arrivée</p></div>
+    <div class="card" style="cursor:pointer;text-align:center" onclick="showTab('wifi')"><p style="font-size:24px;margin-bottom:4px;">📶</p><p style="font-weight:500;font-size:13px;">Wifi</p></div>
+    <div class="card" style="cursor:pointer;text-align:center" onclick="showTab('regles')"><p style="font-size:24px;margin-bottom:4px;">📋</p><p style="font-weight:500;font-size:13px;">Règles</p></div>
+    <div class="card" style="cursor:pointer;text-align:center" onclick="showTab('equipements')"><p style="font-size:24px;margin-bottom:4px;">⚙️</p><p style="font-weight:500;font-size:13px;">Équipements</p></div>
+    <div class="card" style="cursor:pointer;text-align:center" onclick="showTab('horaires')"><p style="font-size:24px;margin-bottom:4px;">🕒</p><p style="font-weight:500;font-size:13px;">Horaires</p></div>
+    <div class="card" style="cursor:pointer;text-align:center" onclick="showTab('depart')"><p style="font-size:24px;margin-bottom:4px;">🚪</p><p style="font-weight:500;font-size:13px;">Check-out</p></div>
+    <div class="card" style="cursor:pointer;text-align:center" onclick="showTab('adresses')"><p style="font-size:24px;margin-bottom:4px;">📍</p><p style="font-weight:500;font-size:13px;">Bonnes adresses</p></div>
+    <div class="card" style="cursor:pointer;text-align:center" onclick="showTab('urgences')"><p style="font-size:24px;margin-bottom:4px;">🆘</p><p style="font-weight:500;font-size:13px;">Urgences</p></div>
+  </div>
+  <div class="contact-card">
+    <p class="contact-name">Sofia Lepir</p>
+    <p class="contact-role">Votre hôte</p>
+    <p class="contact-phone">07 71 73 20 68</p>
+    <p class="contact-hours">Disponible de 9h à 20h · Messages sur la plateforme</p>
+  </div>
+  <div class="review-card">
+    <p class="review-stars">⭐⭐⭐⭐⭐</p>
+    <h3>Votre avis compte beaucoup</h3>
+    <p>Si vous avez apprécié votre séjour, laissez-nous un commentaire 5 étoiles. Merci du fond du cœur 🙏</p>
+    <p style="margin-top:8px;color:var(--gold);font-size:13px;">Revenez nous voir dès que possible !</p>
+  </div>
+</div>
+
+<!-- ARRIVÉE -->
+<div id="tab-arrivee" class="tab-panel">
+  <h2 class="sec-title">Votre arrivée</h2>
+
+  <div class="card">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+      <span style="font-size:24px;">📍</span>
+      <div><p style="font-weight:500;font-size:14px;">Adresse</p><p class="card-sub">40 rue Parmentier, 21000 Dijon</p></div>
+    </div>
+    <a href="https://www.google.com/maps/search/40+rue+Parmentier+21000+Dijon" target="_blank" style="display:inline-block;font-size:12px;color:var(--gold);text-decoration:none;">Ouvrir dans Google Maps →</a>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+      <span style="font-size:24px;">🔐</span>
+      <div><p style="font-weight:500;font-size:14px;">Boîte à clé</p><p class="card-sub">Saisissez le code puis tirez le volet</p></div>
+    </div>
+    <div style="background:var(--bg2);border-radius:10px;padding:16px;text-align:center;">
+      <p style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;">Code d'accès</p>
+      <p style="font-family:'Cormorant Garamond',serif;font-size:52px;font-weight:300;letter-spacing:.18em;line-height:1;">2837</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;align-items:flex-start;gap:12px">
+      <span style="font-size:24px;flex-shrink:0">🚪</span>
+      <div>
+        <p style="font-weight:500;font-size:14px;margin-bottom:6px;">Porte d'entrée — attention !</p>
+        <div style="background:#FEF2F2;border:1px solid #FECACA;border-radius:8px;padding:11px 14px;font-size:14px;color:#991B1B">
+          🔑 La porte <strong>ne s'ouvre pas de l'extérieur</strong> sans clé — ne jamais sortir sans votre clé, même 30 secondes !
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;align-items:flex-start;gap:12px">
+      <span style="font-size:24px;flex-shrink:0">👟</span>
+      <div>
+        <p style="font-weight:500;font-size:14px;margin-bottom:6px;">Chaussures</p>
+        <p style="font-size:14px;color:var(--muted);">Un <strong style="color:var(--text);">meuble à chaussures</strong> est à disposition dès l'entrée — merci de déposer vos chaussures avant de rentrer dans le logement 🙏</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;align-items:flex-start;gap:12px">
+      <span style="font-size:24px;flex-shrink:0">🌙</span>
+      <div>
+        <p style="font-weight:500;font-size:14px;margin-bottom:6px;">Arrivée tardive</p>
+        <p style="font-size:14px;color:var(--muted);">En cas d'arrivée dans la nuit, merci de rester <strong style="color:var(--text);">discret dans les parties communes</strong> — couloirs et escaliers — par respect pour les voisins. Merci 🙏</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WIFI -->
+<div id="tab-wifi" class="tab-panel">
+  <h2 class="sec-title">Connexion Wifi</h2>
+  <div class="card">
+    <p class="card-label">Nom du réseau</p>
+    <p class="card-value">Freenox‑2078E6</p>
+  </div>
+  <div class="card">
+    <p class="card-label">Mot de passe</p>
+    <p class="card-value" style="font-size:17px;letter-spacing:.04em;word-break:break-all;">mxns2qbrskq342d9qt594c</p>
+    <p class="card-sub" style="margin-top:6px;">Appuyez longuement pour copier</p>
+  </div>
+</div>
+
+<!-- RÈGLES -->
+<div id="tab-regles" class="tab-panel">
+  <h2 class="sec-title">Règles de la maison</h2>
+  <div class="rule no"><span class="rule-icon">🚬</span> Interdiction de fumer à l'intérieur</div>
+  <div class="rule no"><span class="rule-icon">🐕</span> Animaux de compagnie non acceptés</div>
+  <div class="rule no"><span class="rule-icon">🥂</span> Fêtes et soirées interdites</div>
+  <div class="rule yes"><span class="rule-icon">👟</span> Merci d'enlever vos chaussures en entrant</div>
+  <div class="rule yes"><span class="rule-icon">🪟</span> Fermer les fenêtres quand vous n'êtes pas dans le logement</div>
+
+  <p style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:18px 0 8px;font-weight:400;">Mobilier & Matériaux</p>
+  <div class="rule yes"><span class="rule-icon">🥛</span><span>Utiliser les <strong>dessous de verre</strong> sur le marbre — bien nettoyer la table après, le marbre tache facilement</span></div>
+  <div class="rule yes"><span class="rule-icon">🔥</span><span>Ne rien poser de <strong>chaud</strong> sur le plan de travail en bois — des dessous de plat en liège sont à disposition (×3)</span></div>
+  <div class="rule yes"><span class="rule-icon">🧽</span><span>En cas de <strong>tache sur le tapis</strong>, nettoyer immédiatement car <strong>si ça sèche, le tapis tissé ne récupère pas</strong></span></div>
+  <div class="rule yes"><span class="rule-icon">🪑</span><span>Les 2 tables du salon peuvent être rapprochées pour une grande tablée — attention aux murs lors du déplacement</span></div>
+</div>
+
+<!-- HORAIRES -->
+<div id="tab-horaires" class="tab-panel">
+  <h2 class="sec-title">Horaires</h2>
+  <div class="h-grid">
+    <div class="h-card">
+      <p class="h-time">14<span>h00</span></p>
+      <p class="h-label">Arrivée standard</p>
+    </div>
+    <div class="h-card">
+      <p class="h-time">11<span>h00</span></p>
+      <p class="h-label">Départ standard</p>
+    </div>
+  </div>
+  <div class="option-banner">
+    <div>
+      <p style="font-weight:500;font-size:14px;">Départ tardif <span style="color:var(--muted);font-weight:300;">— selon disponibilité</span></p>
+      <p style="font-size:13px;color:var(--muted);margin-top:2px;">Jusqu'à 13h00</p>
+    </div>
+    <p class="option-price">30 €</p>
+  </div>
+</div>
+
+<!-- DÉPART -->
+<div id="tab-depart" class="tab-panel">
+  <h2 class="sec-title">Check-out</h2>
+  <ul class="checklist">
+    <li><span class="ico">⏰</span><span>Libérer le logement <strong>avant 11h00</strong></span></li>
+    <li><span class="ico">🍽️</span><span>Lancer le lave-vaisselle avant de partir — ne pas laisser de vaisselle sale</span></li>
+    <li><span class="ico">🧹</span><span>Rendre l'évier propre</span></li>
+    <li><span class="ico">💡</span><span>Éteindre toutes les lumières</span></li>
+    <li><span class="ico">🗑️</span><span>Vider les poubelles <span style="color:var(--gold);cursor:pointer" onclick="showTab('poubelles')">(voir onglet Poubelles)</span></span></li>
+    <li><span class="ico">🛏️</span><span>Enlever les draps et le linge de bain — déposer à l'entrée du logement</span></li>
+    <li><span class="ico">🪟</span><span>Fermer toutes les portes et fenêtres</span></li>
+    <li><span class="ico">🔐</span><span>Remettre la clé dans la boîte à clé d'origine</span></li>
+    <li><span class="ico">💌</span><span>Nous envoyer un message sur la plateforme pour nous informer de votre départ</span></li>
+  </ul>
+  <div class="alert">
+    <span>🔴</span>
+    <span><strong>Vérifiez que vous n'avez rien oublié !</strong> Le forfait renvoi d'oubli est de <strong>20 €</strong>.</span>
+  </div>
+</div>
+
+<!-- ÉQUIPEMENTS -->
+<div id="tab-equipements" class="tab-panel">
+  <h2 class="sec-title">Équipements</h2>
+
+  <!-- MESSAGE D'AIDE -->
+  <div class="card" style="background:var(--gold-light);border:1px solid var(--gold);margin-bottom:16px;">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px">
+      <span style="font-size:24px;">💬</span>
+      <div><p style="font-weight:500;font-size:14px;color:var(--text);">Besoin d'aide ?</p></div>
+    </div>
+    <p style="font-size:14px;color:var(--text);line-height:1.4;">Si vous avez besoin de renseignements sur <strong>quoi que ce soit</strong>, envoyez-moi un <strong>SMS</strong> — je répondrai rapidement pour vous aider !</p>
+    <div style="background:var(--white);border-radius:8px;padding:12px;margin:10px 0;text-align:center;">
+      <p style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300;color:var(--text);margin-bottom:2px;">📱 07 71 73 20 68</p>
+      <p style="font-size:12px;color:var(--muted);">Sofia Lepir</p>
+    </div>
+    <p style="font-size:13px;color:var(--muted);margin-top:8px;">⚠️ Ne forcez pas ou ne tentez pas de choses au hasard — nous préférons vous répondre pour éviter tout problème.</p>
+  </div>
+
+  <!-- LAVE-VAISSELLE -->
+  <div class="card">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+      <span style="font-size:24px;">🍽️</span>
+      <div><p style="font-weight:500;font-size:14px;">Lave-vaisselle</p></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:5px">
+      <div style="background:var(--bg2);border-radius:8px;padding:10px 14px;font-size:14px;display:flex;gap:10px;align-items:flex-start">
+        <span style="font-weight:600;color:var(--gold);flex-shrink:0">1</span>
+        <span>Bien avancer le <strong>rail de gauche</strong> avant de fermer la porte</span>
+      </div>
+      <div style="background:var(--bg2);border-radius:8px;padding:10px 14px;font-size:14px;display:flex;gap:10px;align-items:flex-start">
+        <span style="font-weight:600;color:var(--gold);flex-shrink:0">2</span>
+        <span>Insérer une <strong>tablette lave-vaisselle</strong></span>
+      </div>
+      <div style="background:var(--bg2);border-radius:8px;padding:10px 14px;font-size:14px;display:flex;gap:10px;align-items:flex-start">
+        <span style="font-weight:600;color:var(--gold);flex-shrink:0">3</span>
+        <span>Appuyer sur <strong>P</strong> puis <strong>Éco</strong>, fermer la porte — le programme se lance</span>
+      </div>
+    </div>
+    <div style="background:var(--gold-light);border-radius:8px;padding:10px 14px;font-size:13px;margin-top:8px;color:var(--muted);">
+      ⚠️ <strong style="color:var(--text);">Départ :</strong> lancer le lave-vaisselle avant de partir — ne pas laisser de vaisselle sale
+    </div>
+  </div>
+
+  <!-- FOUR -->
+  <div class="card">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+      <span style="font-size:24px;">🔥</span>
+      <div><p style="font-weight:500;font-size:14px;">Four</p></div>
+    </div>
+    <div style="background:var(--bg2);border-radius:8px;padding:10px 14px;font-size:14px;margin-bottom:6px">
+      Tournez le sélecteur de gauche pour choisir le <strong>mode de cuisson</strong>, et le sélecteur de droite pour la <strong>température</strong>.
+    </div>
+    <div style="background:#FEF2F2;border:1px solid #FECACA;border-radius:8px;padding:10px 14px;font-size:13px;color:#991B1B">
+      🧹 <strong>Nettoyage obligatoire</strong> si vous utilisez le four — laissez-le refroidir puis essuyez l'intérieur
+    </div>
+  </div>
+
+  <!-- LAVE-LINGE -->
+  <div class="card">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+      <span style="font-size:24px;">🫧</span>
+      <div><p style="font-weight:500;font-size:14px;">Lave-linge</p></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:5px;margin-bottom:8px">
+      <div style="background:var(--bg2);border-radius:8px;padding:10px 14px;font-size:14px;display:flex;gap:10px">
+        <span style="font-weight:600;color:var(--gold);flex-shrink:0">1</span>
+        <span>Chargez le linge et ajoutez votre <strong>lessive</strong> (non fournie — à prévoir)</span>
+      </div>
+      <div style="background:var(--bg2);border-radius:8px;padding:10px 14px;font-size:14px;display:flex;gap:10px">
+        <span style="font-weight:600;color:var(--gold);flex-shrink:0">2</span>
+        <span>Choisissez votre programme et lancez</span>
+      </div>
+      <div style="background:var(--bg2);border-radius:8px;padding:10px 14px;font-size:14px;display:flex;gap:10px">
+        <span style="font-weight:600;color:var(--gold);flex-shrink:0">3</span>
+        <span>2 étendoirs disponibles pour faire sécher</span>
+      </div>
+      <div style="background:var(--bg2);border-radius:8px;padding:10px 14px;font-size:14px;display:flex;gap:10px">
+        <span style="font-weight:600;color:var(--gold);flex-shrink:0">4</span>
+        <span>Branchez et allumez le <strong>déshumidificateur</strong> à côté — videz le bac quand il est plein</span>
+      </div>
+    </div>
+    <div style="background:var(--gold-light);border-radius:8px;padding:10px 14px;font-size:13px;color:var(--muted)">
+      💡 Le déshumidificateur évite l'humidité dans le logement pendant le séchage
+    </div>
+  </div>
+
+  <!-- CONFORT -->
+  <div class="card">
+    <div style="display:flex;align-items:center;gap:12px">
+      <span style="font-size:24px;">🛏️</span>
+      <div>
+        <p style="font-weight:500;font-size:14px;">Literie & Confort</p>
+        <p style="font-size:14px;color:var(--muted);margin-top:4px;">Tout le nécessaire est prévu pour le nombre de voyageurs — linge de lit, serviettes, oreillers et couettes sont disponibles pour chacun.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- fin équipements -->
+</div>
+
+<!-- POUBELLES -->
+<div id="tab-poubelles" class="tab-panel">
+  <h2 class="sec-title">Poubelles & Tri</h2>
+  <div class="card">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
+      <span style="font-size:24px;">🗑️</span>
+      <div><p style="font-weight:500;font-size:14px;">Ordures ménagères — bac gris</p><p class="card-sub">Cave niveau -1</p></div>
+    </div>
+    <div style="background:var(--bg2);border-radius:10px;padding:12px 14px;font-size:14px">
+      <p style="margin-bottom:4px;">1. Sac poubelle <strong>sous l'évier</strong> (cuisine)</p>
+      <p>2. Descendre à la <strong>cave -1</strong> (ascenseur ou escalier) et déposer dans le bac gris</p>
+    </div>
+  </div>
+  <div class="card">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
+      <span style="font-size:24px;">📦</span>
+      <div><p style="font-weight:500;font-size:14px;">Cartons & Recyclables</p><p class="card-sub">Poubelle sur le balcon</p></div>
+    </div>
+    <div style="background:var(--bg2);border-radius:10px;padding:12px 14px;font-size:14px">
+      <p>Vider la poubelle carton du <strong>balcon</strong> et déposer dans le bac recyclage de la <strong>cave -1</strong></p>
+    </div>
+  </div>
+  <div class="card">
+    <div style="display:flex;align-items:center;gap:12px">
+      <span style="font-size:24px;">🍾</span>
+      <div>
+        <p style="font-weight:500;font-size:14px;">Verre</p>
+        <p class="card-sub">Benne à verre — Boulevard de la Marne</p>
+        <p style="font-size:12px;color:var(--green);margin-top:3px;">📍 1 minute à pied derrière l'immeuble</p>
+      </div>
+    </div>
+  </div>
+  <div class="info-row">
+    <p style="font-weight:500;font-size:13px;margin-bottom:3px;">📅 Jours de collecte à Dijon (indicatif)</p>
+    <p style="font-size:13px;color:var(--muted);">Ordures ménagères : mardi & vendredi · Recyclables : mercredi</p>
+    <p style="font-size:12px;margin-top:5px;color:var(--muted);">Vérifiez sur <a href="https://www.trionsnosdechets-dijon.fr/mes-jours-de-collecte/" target="_blank" style="color:var(--gold);">trionsnosdechets-dijon.fr</a></p>
+  </div>
+</div>
+
+<!-- PARKING -->
+<div id="tab-parking" class="tab-panel">
+  <h2 class="sec-title">Parking</h2>
+  <div class="card">
+    <p class="card-label">Rue en face du logement</p>
+    <p style="font-size:14px;margin-bottom:8px;">Stationnement <strong>payant</strong> du lundi au samedi :</p>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
+      <span class="tag pay">9h – 12h30</span>
+      <span class="tag pay">14h – 19h</span>
+      <span class="tag free">Gratuit soir (après 19h)</span>
+      <span class="tag free">Gratuit dimanche & jours fériés</span>
+    </div>
+    <p style="font-size:12px;color:var(--muted);">Paiement : horodateur, PayByPhone ou Flowbird · Amende : 17 à 30 €</p>
+  </div>
+  <div class="card">
+    <p class="card-label">Stationnement gratuit</p>
+    <p style="font-size:14px;margin-bottom:6px;"><strong style="color:var(--green);">Gratuit</strong> — stationnement libre</p>
+    <div style="font-size:12px;color:var(--muted);line-height:1.4;">
+      • Rue du 26e Dragons<br>
+      • Rue Joseph Garnier<br>
+      • Rue Louis Viardot
+    </div>
+    <p class="card-sub" style="margin-top:6px;">Quelques minutes à pied du logement</p>
+  </div>
+</div>
+
+<!-- BONNES ADRESSES -->
+<div id="tab-adresses" class="tab-panel">
+  <h2 class="sec-title">Bonnes adresses</h2>
+
+  <!-- CATÉGORIE HELPER -->
+  <style>
+    .cat-title{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:500;margin:20px 0 8px;display:flex;align-items:center;gap:8px}
+    .cat-title::after{content:'';flex:1;height:1px;background:var(--border)}
+    .place{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:8px;display:flex;gap:12px;align-items:flex-start}
+    .place-icon{font-size:22px;flex-shrink:0;margin-top:1px}
+    .place-name{font-weight:500;font-size:14px;margin-bottom:2px}
+    .place-addr{font-size:12px;color:var(--muted)}
+    .place-tag{display:inline-block;font-size:10px;font-weight:500;padding:2px 8px;border-radius:20px;margin-top:4px;margin-right:3px}
+    .tag-note{background:var(--gold-light);color:#7a5c3a}
+    .tag-rating{background:#F0FDF4;color:#166534}
+    .tag-tip{background:#FEF2F2;color:#991B1B}
+  </style>
+
+  <p class="cat-title">🍽️ Restaurants — Cuisine française</p>
+
+  <div class="place">
+    <span class="place-icon">⭐</span>
+    <div>
+      <p class="place-name">Le Lieu Dit</p>
+      <p class="place-addr">5 Rue Parmentier — dans votre rue !</p>
+      <span class="place-tag tag-note">Cuisine fusion · cadre magnifique</span>
+      <span class="place-tag tag-rating">4.4 ★</span>
+    </div>
+  </div>
+
+  <div class="place">
+    <span class="place-icon">🏛️</span>
+    <div>
+      <p class="place-name">Le Pré aux Clercs</p>
+      <p class="place-addr">13 Place de la Libération</p>
+      <span class="place-tag tag-note">Brasserie classique · vue sur la place</span>
+      <span class="place-tag tag-rating">4.1 ★</span>
+    </div>
+  </div>
+
+  <div class="place">
+    <span class="place-icon">🌿</span>
+    <div>
+      <p class="place-name">Saison</p>
+      <p class="place-addr">17 Rue Lamonnoye</p>
+      <span class="place-tag tag-note">Cuisine de saison gastronomique</span>
+      <span class="place-tag tag-rating">4.9 ★</span>
+      <span class="place-tag tag-tip">Réserver</span>
+    </div>
+  </div>
+
+  <div class="place">
+    <span class="place-icon">🏨</span>
+    <div>
+      <p class="place-name">L'Épicerie et Cie</p>
+      <p class="place-addr">5 Place Émile Zola</p>
+      <span class="place-tag tag-note">Ambiance chaleureuse · cuisine bourguignonne</span>
+      <span class="place-tag tag-rating">4.2 ★</span>
+    </div>
+  </div>
+
+  <p class="cat-title">🌍 Restaurants — Tour du monde</p>
+
+  <div class="place">
+    <span class="place-icon">🥟</span>
+    <div>
+      <p class="place-name">Ô-BAO</p>
+      <p class="place-addr">4 Rue de la Chouette</p>
+      <span class="place-tag tag-note">Street food asiatique · baos délicieux</span>
+      <span class="place-tag tag-rating">4.5 ★</span>
+    </div>
+  </div>
+
+  <div class="place">
+    <span class="place-icon">🇮🇹</span>
+    <div>
+      <p class="place-name">Le Marta</p>
+      <p class="place-addr">27 Place de la République</p>
+      <span class="place-tag tag-note">Italien · animé le soir & week-end</span>
+      <span class="place-tag tag-rating">4.7 ★</span>
+    </div>
+  </div>
+
+  <div class="place">
+    <span class="place-icon">🇮🇹</span>
+    <div>
+      <p class="place-name">Gina</p>
+      <p class="place-addr">18 Rue Odebert · centre-ville</p>
+      <span class="place-tag tag-note">Italien · terrasse agréable</span>
+      <span class="place-tag tag-rating">4.1 ★</span>
+    </div>
+  </div>
+
+  <div class="place">
+    <span class="place-icon">🇬🇷</span>
+    <div>
+      <p class="place-name">Méridio</p>
+      <p class="place-addr">38 Rue Amiral Roussin</p>
+      <span class="place-tag tag-note">Grec · menu dégustation excellent</span>
+      <span class="place-tag tag-rating">4.7 ★</span>
+    </div>
+  </div>
+
+  <div class="place">
+    <span class="place-icon">🇹🇭</span>
+    <div>
+      <p class="place-name">ChanhChhay</p>
+      <p class="place-addr">65 Rue Jeannin</p>
+      <span class="place-tag tag-note">Thaï authentique · cuisine familiale</span>
+      <span class="place-tag tag-rating">4.9 ★</span>
+    </div>
+  </div>
+
+  <p class="cat-title">🥗 Pour le midi</p>
+
+  <div class="place">
+    <span class="place-icon">🌱</span>
+    <div>
+      <p class="place-name">Le Nid</p>
+      <p class="place-addr">61 Rue des Godrans</p>
+      <span class="place-tag tag-note">Menu du jour · options vegan · pas de réservation</span>
+      <span class="place-tag tag-rating">4.4 ★</span>
+      <span class="place-tag tag-tip">Venir tôt</span>
+    </div>
+  </div>
+
+  <div class="place">
+    <span class="place-icon">🍽️</span>
+    <div>
+      <p class="place-name">Brutale</p>
+      <p class="place-addr">14 Rue Dauphine</p>
+      <span class="place-tag tag-note">Concept buffet · produits frais et locaux</span>
+      <span class="place-tag tag-rating">4.5 ★</span>
+    </div>
+  </div>
+
+  <p class="cat-title">🍔 Burgers</p>
+
+  <div class="place">
+    <span class="place-icon">🍔</span>
+    <div>
+      <p class="place-name">Foodies</p>
+      <p class="place-addr">12 Rue François Rude</p>
+      <span class="place-tag tag-note">Burgers gourmet · frites de patate douce</span>
+      <span class="place-tag tag-rating">4.4 ★</span>
+    </div>
+  </div>
+
+  <p class="cat-title">⚡ Rapide & bon</p>
+
+  <div class="place">
+    <span class="place-icon">🥢</span>
+    <div>
+      <p class="place-name">MyWok</p>
+      <p class="place-addr">25 Place de la République</p>
+      <span class="place-tag tag-note">Wok à composer · ouvert tous les jours</span>
+      <span class="place-tag tag-rating">4.6 ★</span>
+    </div>
+  </div>
+
+  <div class="place">
+    <span class="place-icon">🥗</span>
+    <div>
+      <p class="place-name">Eat Salad</p>
+      <p class="place-addr">5 Rue du Château</p>
+      <span class="place-tag tag-note">Salades fraîches à composer</span>
+      <span class="place-tag tag-rating">4.4 ★</span>
+    </div>
+  </div>
+
+  <div class="place">
+    <span class="place-icon">🥖</span>
+    <div>
+      <p class="place-name">Fliquot</p>
+      <p class="place-addr">45 Rue des Godrans</p>
+      <span class="place-tag tag-note">Sandwicherie premium · midi uniquement</span>
+      <span class="place-tag tag-rating">4.8 ★</span>
+    </div>
+  </div>
+
+  <div class="place">
+    <span class="place-icon">🥪</span>
+    <div>
+      <p class="place-name">Chez mes Sœurs</p>
+      <p class="place-addr">18 Avenue de la Concorde</p>
+      <span class="place-tag tag-note">Plats à emporter · produits frais</span>
+      <span class="place-tag tag-rating">4.6 ★</span>
+    </div>
+  </div>
+
+  <p class="cat-title">🥐 Boulangeries & Pâtisseries</p>
+
+  <div class="place">
+    <span class="place-icon">🎨</span>
+    <div>
+      <p class="place-name">Trompe-l'œil & Cie (L'Épi Florissant)</p>
+      <p class="place-addr">46 Rue Jean Jacques Rousseau</p>
+      <span class="place-tag tag-note">Créations trompe-l'œil spectaculaires</span>
+      <span class="place-tag tag-rating">4.3 ★</span>
+    </div>
+  </div>
+
+  <div class="place">
+    <span class="place-icon">🥖</span>
+    <div>
+      <p class="place-name">Boulangerie Pimousse</p>
+      <p class="place-addr">3 Rue Parmentier — dans votre rue aussi !</p>
+      <span class="place-tag tag-note">Croissants & pain au chocolat parfaits</span>
+      <span class="place-tag tag-rating">4.4 ★</span>
+    </div>
+  </div>
+
+  <div class="place">
+    <span class="place-icon">🧈</span>
+    <div>
+      <p class="place-name">Beurre et Noisette</p>
+      <p class="place-addr">50 Rue du Bourg</p>
+      <span class="place-tag tag-note">Viennoiseries & pâtisseries maison</span>
+      <span class="place-tag tag-rating">4.1 ★</span>
+    </div>
+  </div>
+
+  <p class="cat-title">☕ Coffee Shops</p>
+
+  <div class="place">
+    <span class="place-icon">☕</span>
+    <div>
+      <p class="place-name">NAPI Coffee</p>
+      <p class="place-addr">16 Rue Musette</p>
+      <span class="place-tag tag-note">Excellent café · ambiance moderne</span>
+      <span class="place-tag tag-rating">4.7 ★</span>
+    </div>
+  </div>
+
+  <div class="place">
+    <span class="place-icon">🦉</span>
+    <div>
+      <p class="place-name">Caffe Gufo</p>
+      <p class="place-addr">9 Rue de la Chouette</p>
+      <span class="place-tag tag-note">Ambiance cosy · terrasse agréable</span>
+      <span class="place-tag tag-rating">4.3 ★</span>
+    </div>
+  </div>
+
+  <div class="place">
+    <span class="place-icon">🍃</span>
+    <div>
+      <p class="place-name">Espresso-T</p>
+      <p class="place-addr">21 Rue de la Poste</p>
+      <span class="place-tag tag-note">Café de spécialité · bubble tea authentique</span>
+      <span class="place-tag tag-rating">4.6 ★</span>
+    </div>
+  </div>
+
+  <div class="place">
+    <span class="place-icon">🏚️</span>
+    <div>
+      <p class="place-name">Le Grenier Café</p>
+      <p class="place-addr">9 Rue des Bons Enfants</p>
+      <span class="place-tag tag-note">Ambiance vintage · laits végétaux</span>
+      <span class="place-tag tag-rating">4.7 ★</span>
+    </div>
+  </div>
+
+  <div class="place">
+    <span class="place-icon">🥞</span>
+    <div>
+      <p class="place-name">ToastyBrunch</p>
+      <p class="place-addr">9 Rue Charrue</p>
+      <span class="place-tag tag-note">Brunch · cour calme · spécialités originales</span>
+      <span class="place-tag tag-rating">4.7 ★</span>
+    </div>
+  </div>
+
+  <p class="cat-title">🍸 Sortir & boire un verre</p>
+
+  <div class="place">
+    <span class="place-icon">🌅</span>
+    <div>
+      <p class="place-name">Pica Pica</p>
+      <p class="place-addr">10 Rue Dauphine</p>
+      <span class="place-tag tag-note">Rooftop · vue panoramique sur Dijon</span>
+      <span class="place-tag tag-rating">3.5 ★</span>
+    </div>
+  </div>
+
+  <div class="place">
+    <span class="place-icon">🍷</span>
+    <div>
+      <p class="place-name">Cave Vauban</p>
+      <p class="place-addr">15 Place de la Libération</p>
+      <span class="place-tag tag-note">Cave à vin · bar · ambiance élégante</span>
+      <span class="place-tag tag-rating">4.5 ★</span>
+    </div>
+  </div>
+
+  <div class="place">
+    <span class="place-icon">🍹</span>
+    <div>
+      <p class="place-name">L'Archipel</p>
+      <p class="place-addr">15 Place Grangier</p>
+      <span class="place-tag tag-note">Bar à cocktails · ambiance tiki</span>
+      <span class="place-tag tag-rating">4.8 ★</span>
+    </div>
+  </div>
+
+  <div class="place">
+    <span class="place-icon">☁️</span>
+    <div>
+      <p class="place-name">Nuage Cocktail Bar</p>
+      <p class="place-addr">35 Place Bossuet</p>
+      <span class="place-tag tag-note">Cocktails créatifs · ambiance cosy</span>
+      <span class="place-tag tag-rating">4.8 ★</span>
+    </div>
+  </div>
+
+  <div class="place">
+    <span class="place-icon">🏨</span>
+    <div>
+      <p class="place-name">Hôtel de la Cloche (Le Bar)</p>
+      <p class="place-addr">2 Avenue de la 1ère Armée Française</p>
+      <span class="place-tag tag-note">Bar d'hôtel chic · cocktails élégants</span>
+      <span class="place-tag tag-rating">2.8 ★</span>
+    </div>
+  </div>
+
+  <div class="place">
+    <span class="place-icon">💃</span>
+    <div>
+      <p class="place-name">Salsapelpa Bikini Beach Club</p>
+      <p class="place-addr">1 Rue Marceau</p>
+      <span class="place-tag tag-note">Club · musique latine · mer, jeu, ven, sam</span>
+      <span class="place-tag tag-rating">4.6 ★</span>
+    </div>
+  </div>
+
+  <div class="place">
+    <span class="place-icon">🎉</span>
+    <div>
+      <p class="place-name">Melkior</p>
+      <p class="place-addr">20 Avenue Garibaldi</p>
+      <span class="place-tag tag-note">Club · jeu, ven, sam à partir de 23h</span>
+      <span class="place-tag tag-rating">4.2 ★</span>
+    </div>
+  </div>
+
+  <p class="cat-title">🛒 Courses</p>
+
+  <div class="place">
+    <span class="place-icon">🏪</span>
+    <div>
+      <p class="place-name">Intermarché</p>
+      <p class="place-addr">Centre Clemenceau — à côté de l'appartement</p>
+      <span class="place-tag tag-note">Le plus proche · pratique</span>
+    </div>
+  </div>
+
+  <p class="cat-title">🎭 À faire à Dijon</p>
+
+  <div class="place">
+    <span class="place-icon">🧀</span>
+    <div>
+      <p class="place-name">Les Halles de Dijon</p>
+      <p class="place-addr">Rue Odebert · mar, jeu, ven, sam 7h–13h</p>
+      <span class="place-tag tag-note">Marché couvert · fromages · charcuterie</span>
+      <span class="place-tag tag-rating">4.5 ★</span>
+    </div>
+  </div>
+
+  <div class="place">
+    <span class="place-icon">🛒</span>
+    <div>
+      <p class="place-name">Marchés de Dijon</p>
+      <p class="place-addr">Différents quartiers · mardi & samedi matin</p>
+      <span class="place-tag tag-note">Produits locaux · ambiance authentique</span>
+    </div>
+  </div>
+
+  <div class="place">
+    <span class="place-icon">🏰</span>
+    <div>
+      <p class="place-name">Tour Philippe le Bon</p>
+      <p class="place-addr">Palais des Ducs · centre-ville</p>
+      <span class="place-tag tag-note">Vue panoramique sur Dijon · 316 marches</span>
+      <span class="place-tag tag-tip">Réserver</span>
+    </div>
+  </div>
+
+  <div class="place">
+    <span class="place-icon">🔍</span>
+    <div>
+      <p class="place-name">Escape Game — Hôtel des Ducs</p>
+      <p class="place-addr">Centre-ville</p>
+      <span class="place-tag tag-note">Jeu d'évasion dans un cadre historique</span>
+    </div>
+  </div>
+
+  <div class="place">
+    <span class="place-icon">ℹ️</span>
+    <div>
+      <p class="place-name">Destination Dijon</p>
+      <p class="place-addr">destinationdijon.com</p>
+      <span class="place-tag tag-note">Site officiel · toutes les infos touristiques</span>
+    </div>
+  </div>
+
+  <div class="place">
+    <span class="place-icon">🍷</span>
+    <div>
+      <p class="place-name">Route des Grands Crus</p>
+      <p class="place-addr">beaune-tourisme.fr</p>
+      <span class="place-tag tag-note">Visiter Dijon · incontournables</span>
+    </div>
+  </div>
+
+  <div class="place">
+    <span class="place-icon">👨‍👩‍👧‍👦</span>
+    <div>
+      <p class="place-name">Activités Famille</p>
+      <p class="place-addr">loubaska.com</p>
+      <span class="place-tag tag-note">Idées sorties en famille à Dijon</span>
+    </div>
+  </div>
+
+  <p class="cat-title">🚌 Transports & Santé</p>
+
+  <div class="place">
+    <span class="place-icon">🚊</span>
+    <div>
+      <p class="place-name">Arrêt Tram — Place de la République</p>
+      <p class="place-addr">3 min à pied · Lignes T1 et T2</p>
+      <span class="place-tag tag-note">Accès direct à tout Dijon</span>
+      <span class="place-tag tag-rating">Centre-ville à 5 min</span>
+    </div>
+  </div>
+
+  <div class="place">
+    <span class="place-icon">🚌</span>
+    <div>
+      <p class="place-name">Arrêt Bus — Place de la République</p>
+      <p class="place-addr">3 min à pied</p>
+      <span class="place-tag tag-note">Nombreuses lignes disponibles</span>
+    </div>
+  </div>
+
+  <div class="place">
+    <span class="place-icon">🦶</span>
+    <div>
+      <p class="place-name">Centre-ville de Dijon</p>
+      <p class="place-addr">Place de la Libération, Halles, Darcy…</p>
+      <span class="place-tag tag-note">20 min à pied · 5 min en tram</span>
+    </div>
+  </div>
+
+  <div class="place">
+    <span class="place-icon">💊</span>
+    <div>
+      <p class="place-name">Pharmacie Clemenceau</p>
+      <p class="place-addr">Juste à côté du logement</p>
+      <span class="place-tag tag-note">La plus proche</span>
+    </div>
+  </div>
+
+</div>
+
+<!-- URGENCES -->
+<div id="tab-urgences" class="tab-panel">
+  <h2 class="sec-title">Appels d'urgence</h2>
+  <div class="u-grid">
+    <div class="u-card"><span style="font-size:22px;">🚑</span><div><p class="u-name">SAMU</p><p class="u-num">15</p></div></div>
+    <div class="u-card"><span style="font-size:22px;">🚔</span><div><p class="u-name">Police</p><p class="u-num">17</p></div></div>
+    <div class="u-card"><span style="font-size:22px;">🚒</span><div><p class="u-name">Pompiers</p><p class="u-num">18</p></div></div>
+    <div class="u-card"><span style="font-size:22px;">🆘</span><div><p class="u-name">Numéro européen</p><p class="u-num">112</p></div></div>
+  </div>
+  <div class="contact-card">
+    <p class="contact-name">Sofia Lepir</p>
+    <p class="contact-role">Votre hôte</p>
+    <p class="contact-phone">07 71 73 20 68</p>
+    <p class="contact-hours">Disponible de 9h à 20h · Messages sur la plateforme</p>
+  </div>
+</div>
+
+<script>
+function showTab(id){
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  const btn=[...document.querySelectorAll('.tab-btn')].find(b=>b.getAttribute('onclick').includes("'"+id+"'"));
+  if(btn){btn.classList.add('active');btn.scrollIntoView({inline:'center',behavior:'smooth'});}
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
